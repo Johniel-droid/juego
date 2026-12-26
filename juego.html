@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Juegos de mesa</title>
-<meta name="version" content="25873bc8f361">
+<meta name="version" content="270bbfd498d5">
 <meta name="claude:search" content="Juegos de mesa y de cartas en 3D: ajedrez, ajedrez 960, damas, reversi, el zorro y los perros, cuatro en línea, molino, gomoku, backgammon, dominó, parchís, serpientes y escaleras, ocho loco, brisca, escoba, robaíto, memoria, 3 y 2, póker, blackjack y ruleta con fichas de mentira. Para dos personas en el mismo dispositivo, o hasta cuatro en cartas, dominó, parchís y serpientes. Cada juego abre con un tutorial corto. También: chess, checkers, board games, ludo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2782,7 +2782,7 @@ if(window.visualViewport){const sube=()=>{const v=visualViewport;$('chat').style
    Las partidas quedan guardadas. Dentro de una sala solo se avisa. */
 const VERSION=document.querySelector('meta[name=version]')?.content;let mirado=0;
 async function buscaNueva(){if(window.claude||!/^http/.test(location.protocol)||Date.now()-mirado<60000)return;mirado=Date.now();
- try{const t=await (await fetch(location.pathname,{cache:'reload'})).text(),v=/<meta name="version" content="(\w+)">/.exec(t);if(!v||v[1]===VERSION)return;
+ try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text(),v=/<meta name="version" content="(\w+)">/.exec(t);if(!v||v[1]===VERSION)return;
   if(!red&&sessionStorage.getItem('juegos-version')!==v[1]){sessionStorage.setItem('juegos-version',v[1]);location.replace(location.pathname+'?v='+v[1]+location.hash)}else $('nueva').hidden=false}catch(e){}}
 $('nueva').onclick=()=>location.replace(location.pathname+'?v='+Date.now()+location.hash);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)buscaNueva()});addEventListener('pageshow',e=>{if(e.persisted)buscaNueva()});setInterval(()=>{if(!document.hidden)buscaNueva()},300000);
