@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Juegos de mesa</title>
-<meta name="claude:search" content="Juegos de mesa y de cartas en 3D: ajedrez, ajedrez 960, damas, reversi, el zorro y los perros, cuatro en línea, molino, gomoku, backgammon, dominó, parchís, serpientes y escaleras, ocho loco, brisca, escoba, casita robada, memoria, 3 y 2, póker, blackjack y ruleta con fichas de mentira. Para dos personas en el mismo dispositivo, o hasta cuatro en cartas, dominó, parchís y serpientes. Cada juego abre con un tutorial corto. También: chess, checkers, board games, ludo.">
+<meta name="claude:search" content="Juegos de mesa y de cartas en 3D: ajedrez, ajedrez 960, damas, reversi, el zorro y los perros, cuatro en línea, molino, gomoku, backgammon, dominó, parchís, serpientes y escaleras, ocho loco, brisca, escoba, robaíto, memoria, 3 y 2, póker, blackjack y ruleta con fichas de mentira. Para dos personas en el mismo dispositivo, o hasta cuatro en cartas, dominó, parchís y serpientes. Cada juego abre con un tutorial corto. También: chess, checkers, board games, ludo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,500&family=Instrument+Sans:wght@500&display=swap" rel="stylesheet">
@@ -37,267 +37,6 @@ button:focus-visible{outline:2px solid var(--route);outline-offset:2px}
 #dlgL{grid-column:1/-1;font:inherit;font-size:16px;width:100%;min-height:44px;padding:0 10px;border:1px solid var(--rule);border-radius:10px;background:#fffaf0;color:var(--ink)}
 #dlgB{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
 #dlgB button{flex:1 1 auto}
-#menu{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:10px 12px 0}
-#menu button{background:none;border-color:#7d6a55;color:var(--paper)}
-#menu #juego{background:var(--paper);color:var(--ink)}
-#juego::after{content:"";display:inline-block;margin-left:8px;border:5px solid transparent;border-top-color:currentColor;transform:translateY(3px)}
-#nota{margin:0;min-height:22px;padding:0 16px 6px;text-align:center;font-size:15px;color:var(--brass,#e9c98f)}
-#accion,#mano div{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:6px 12px 0}
-#accion:empty{display:none}
-button.fuerte{background:#e9c98f;border-color:#e9c98f}
-button.fuerte:hover{background:#f4dcae}
-#mano{padding:6px 8px 0;text-align:center}
-#mano p{margin:0;font-size:14px;color:#cdbda4;white-space:pre-wrap}
-#mano div{gap:5px}
-#mano .tile{width:36px;height:70px;min-height:0;padding:0;border-radius:6px}
-#mano .tile svg{display:block;width:100%;height:100%}
-#mano .tile:disabled{opacity:.5}
-#mano .tile:not(:disabled){box-shadow:0 0 0 2px #ff5b35}
-#mano .tile.sel{transform:translateY(-5px);background:#ffe3b0}
-#dlg>div{display:block;width:min(420px,100%);max-height:100%;overflow:auto}
-#dlg h2{margin:0 0 10px;font:italic 500 26px/1.1 Newsreader,Georgia,serif;text-align:center}
-#dlg ul{margin:0 0 12px;padding-left:20px;display:grid;gap:8px;line-height:1.45}
-#dlg p{margin:0 0 12px;text-align:center}
-#dlg .sorteo{font-weight:500;padding:10px;border-radius:10px;background:#e9dec8}
-#dlg .fila{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-bottom:12px}
-#dlg .fila p{margin:0}
-#dlg [aria-pressed=true]{background:var(--ink);color:var(--paper)}
-.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:8px}
-#dlgL{margin-bottom:10px}
-@media (max-width:420px){#menu button{padding:0 11px;font-size:14px}}
-#menu{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:10px 12px 0}
-#menu button{background:none;border-color:#7d6a55;color:var(--paper)}
-#menu #juego{background:var(--paper);color:var(--ink)}
-#juego::after{content:"";display:inline-block;margin-left:8px;border:5px solid transparent;border-top-color:currentColor;transform:translateY(3px)}
-#nota{margin:0;min-height:22px;padding:0 16px 6px;text-align:center;font-size:15px;color:var(--brass,#e9c98f)}
-#accion,#mano div{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:6px 12px 0}
-#accion:empty{display:none}
-button.fuerte{background:#e9c98f;border-color:#e9c98f}
-button.fuerte:hover{background:#f4dcae}
-#mano{padding:6px 8px 0;text-align:center}
-#mano p{margin:0;font-size:14px;color:#cdbda4;white-space:pre-wrap}
-#mano div{gap:5px}
-#mano .tile{width:36px;height:70px;min-height:0;padding:0;border-radius:6px}
-#mano .tile svg{display:block;width:100%;height:100%}
-#mano .tile:disabled{opacity:.5}
-#mano .tile:not(:disabled){box-shadow:0 0 0 2px #ff5b35}
-#mano .tile.sel{transform:translateY(-5px);background:#ffe3b0}
-#dlg>div{display:block;width:min(420px,100%);max-height:100%;overflow:auto}
-#dlg h2{margin:0 0 10px;font:italic 500 26px/1.1 Newsreader,Georgia,serif;text-align:center}
-#dlg ul{margin:0 0 12px;padding-left:20px;display:grid;gap:8px;line-height:1.45}
-#dlg p{margin:0 0 12px;text-align:center}
-#dlg .sorteo{font-weight:500;padding:10px;border-radius:10px;background:#e9dec8}
-#dlg .fila{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-bottom:12px}
-#dlg .fila p{margin:0}
-#dlg [aria-pressed=true]{background:var(--ink);color:var(--paper)}
-.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:8px}
-#dlgL{margin-bottom:10px}
-@media (max-width:420px){#menu button{padding:0 11px;font-size:14px}}
-#menu{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:10px 12px 0}
-#menu button{background:none;border-color:#7d6a55;color:var(--paper)}
-#menu #juego{background:var(--paper);color:var(--ink)}
-#juego::after{content:"";display:inline-block;margin-left:8px;border:5px solid transparent;border-top-color:currentColor;transform:translateY(3px)}
-#nota{margin:0;min-height:22px;padding:0 16px 6px;text-align:center;font-size:15px;color:var(--brass,#e9c98f)}
-#accion,#mano div{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:6px 12px 0}
-#accion:empty{display:none}
-button.fuerte{background:#e9c98f;border-color:#e9c98f}
-button.fuerte:hover{background:#f4dcae}
-#mano{padding:6px 8px 0;text-align:center}
-#mano p{margin:0;font-size:14px;color:#cdbda4;white-space:pre-wrap}
-#mano div{gap:5px}
-#mano .tile{width:36px;height:70px;min-height:0;padding:0;border-radius:6px}
-#mano .tile svg{display:block;width:100%;height:100%}
-#mano .tile:disabled{opacity:.5}
-#mano .tile:not(:disabled){box-shadow:0 0 0 2px #ff5b35}
-#mano .tile.sel{transform:translateY(-5px);background:#ffe3b0}
-#dlg>div{display:block;width:min(420px,100%);max-height:100%;overflow:auto}
-#dlg h2{margin:0 0 10px;font:italic 500 26px/1.1 Newsreader,Georgia,serif;text-align:center}
-#dlg ul{margin:0 0 12px;padding-left:20px;display:grid;gap:8px;line-height:1.45}
-#dlg p{margin:0 0 12px;text-align:center}
-#dlg .sorteo{font-weight:500;padding:10px;border-radius:10px;background:#e9dec8}
-#dlg .fila{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-bottom:12px}
-#dlg .fila p{margin:0}
-#dlg [aria-pressed=true]{background:var(--ink);color:var(--paper)}
-.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:8px}
-#dlgL{margin-bottom:10px}
-#chat{position:fixed;right:0;bottom:0;z-index:4;display:flex;flex-direction:column;width:min(360px,100%);height:min(460px,55vh);background:var(--paper);color:var(--ink);border-radius:16px 16px 0 0;box-shadow:0 -8px 40px rgba(0,0,0,.5)}
-#chatH{display:flex;justify-content:space-between;align-items:center;padding:10px 12px 8px 16px;border-bottom:1px solid var(--rule)}
-#chatH h2{margin:0;font:italic 500 24px/1 Newsreader,Georgia,serif}
-#chatH button{min-height:38px}
-#chatL{flex:1;overflow-y:auto;margin:0;padding:12px;list-style:none;display:flex;flex-direction:column;gap:8px}
-#chatL li{align-self:flex-start;max-width:85%;padding:7px 12px;border-radius:12px;background:#e4d6bb;overflow-wrap:anywhere;line-height:1.35}
-#chatL b{display:block;font-size:13px;color:#6b5a4c}
-#chatL .mio{align-self:flex-end;background:#f0cf90}
-#chatL .vacio{align-self:center;background:none;color:#6b5a4c}
-#chatF{display:flex;gap:8px;padding:10px 12px;padding-bottom:max(10px,env(safe-area-inset-bottom));border-top:1px solid var(--rule)}
-#chatT{flex:1;font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(--rule);border-radius:10px;background:#fffaf0;color:var(--ink)}
-#globo{position:absolute;right:12px;bottom:12px;max-width:min(320px,calc(100% - 24px));padding:10px 14px;text-align:left;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow-wrap:anywhere;box-shadow:0 4px 20px rgba(0,0,0,.5)}
-@media (max-width:420px){#menu button{padding:0 11px;font-size:14px}}
-#menu{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:10px 12px 0}
-#menu button{background:none;border-color:#7d6a55;color:var(--paper)}
-#menu #juego{background:var(--paper);color:var(--ink)}
-#juego::after{content:"";display:inline-block;margin-left:8px;border:5px solid transparent;border-top-color:currentColor;transform:translateY(3px)}
-#nota{margin:0;min-height:22px;padding:0 16px 6px;text-align:center;font-size:15px;color:var(--brass,#e9c98f)}
-#accion,#mano div{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:6px 12px 0}
-#accion:empty{display:none}
-button.fuerte{background:#e9c98f;border-color:#e9c98f}
-button.fuerte:hover{background:#f4dcae}
-#mano{padding:6px 8px 0;text-align:center}
-#mano p{margin:0;font-size:14px;color:#cdbda4;white-space:pre-wrap}
-#mano div{gap:5px}
-#mano .tile{width:36px;height:70px;min-height:0;padding:0;border-radius:6px}
-#mano .tile svg{display:block;width:100%;height:100%}
-#mano .tile:disabled{opacity:.5}
-#mano .tile:not(:disabled){box-shadow:0 0 0 2px #ff5b35}
-#mano .tile.sel{transform:translateY(-5px);background:#ffe3b0}
-#dlg>div{display:block;width:min(420px,100%);max-height:100%;overflow:auto}
-#dlg h2{margin:0 0 10px;font:italic 500 26px/1.1 Newsreader,Georgia,serif;text-align:center}
-#dlg ul{margin:0 0 12px;padding-left:20px;display:grid;gap:8px;line-height:1.45}
-#dlg p{margin:0 0 12px;text-align:center}
-#dlg .sorteo{font-weight:500;padding:10px;border-radius:10px;background:#e9dec8}
-#dlg .fila{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-bottom:12px}
-#dlg .fila p{margin:0}
-#dlg [aria-pressed=true]{background:var(--ink);color:var(--paper)}
-.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:8px}
-#dlgL{margin-bottom:10px}
-#dlg h3{margin:4px 0 8px;font:500 15px/1.2 inherit;font-family:inherit;color:#6b5a4c}
-#mano .mias{max-height:150px;overflow-y:auto;padding-bottom:4px}
-#mano .naipe{width:50px;height:71px;min-height:0;padding:0;border-radius:6px;overflow:hidden;flex:none}
-#mano .naipe img{display:block;width:100%;height:100%}
-#mano .naipe:disabled{opacity:.55}
-#mano .naipe:not(:disabled){box-shadow:0 0 0 2px #ff5b35}
-#mano .naipe.sel{transform:translateY(-5px);box-shadow:0 0 0 3px #e9c98f}
-#confeti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#triunfo{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:max-content;max-width:92%;padding:14px 28px;border-radius:16px;background:rgba(244,236,220,.96);color:#1c1512;text-align:center;font:italic 500 clamp(30px,6vw,52px)/1.05 Newsreader,Georgia,serif;box-shadow:0 10px 50px rgba(0,0,0,.6);pointer-events:none;animation:triunfo .7s cubic-bezier(.2,1.6,.4,1) both}
-@keyframes triunfo{from{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(-6deg)}}
-@media (prefers-reduced-motion:reduce){#triunfo{animation:none}}
-#chat{position:fixed;right:0;bottom:0;z-index:4;display:flex;flex-direction:column;width:min(360px,100%);height:min(460px,55vh);background:var(--paper);color:var(--ink);border-radius:16px 16px 0 0;box-shadow:0 -8px 40px rgba(0,0,0,.5)}
-#chatH{display:flex;justify-content:space-between;align-items:center;padding:10px 12px 8px 16px;border-bottom:1px solid var(--rule)}
-#chatH h2{margin:0;font:italic 500 24px/1 Newsreader,Georgia,serif}
-#chatH button{min-height:38px}
-#chatL{flex:1;overflow-y:auto;margin:0;padding:12px;list-style:none;display:flex;flex-direction:column;gap:8px}
-#chatL li{align-self:flex-start;max-width:85%;padding:7px 12px;border-radius:12px;background:#e4d6bb;overflow-wrap:anywhere;line-height:1.35}
-#chatL b{display:block;font-size:13px;color:#6b5a4c}
-#chatL .mio{align-self:flex-end;background:#f0cf90}
-#chatL .vacio{align-self:center;background:none;color:#6b5a4c}
-#chatF{display:flex;gap:8px;padding:10px 12px;padding-bottom:max(10px,env(safe-area-inset-bottom));border-top:1px solid var(--rule)}
-#chatT{flex:1;font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(--rule);border-radius:10px;background:#fffaf0;color:var(--ink)}
-#globo{position:absolute;right:12px;bottom:12px;max-width:min(320px,calc(100% - 24px));padding:10px 14px;text-align:left;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow-wrap:anywhere;box-shadow:0 4px 20px rgba(0,0,0,.5)}
-#menu #sonido{display:grid;place-items:center;width:44px;padding:0}
-#sonido[aria-pressed=true] .no,#sonido[aria-pressed=false] .si{display:none}
-@media (max-width:420px){#menu{gap:5px;padding:10px 6px 0}#menu button{padding:0 9px;font-size:14px}}
-#menu{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:10px 12px 0}
-#menu button{background:none;border-color:#7d6a55;color:var(--paper)}
-#menu #juego{background:var(--paper);color:var(--ink)}
-#juego::after{content:"";display:inline-block;margin-left:8px;border:5px solid transparent;border-top-color:currentColor;transform:translateY(3px)}
-#nota{margin:0;min-height:22px;padding:0 16px 6px;text-align:center;font-size:15px;color:var(--brass,#e9c98f)}
-#accion,#mano div{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:6px 12px 0}
-#accion:empty{display:none}
-button.fuerte{background:#e9c98f;border-color:#e9c98f}
-button.fuerte:hover{background:#f4dcae}
-#mano{padding:6px 8px 0;text-align:center}
-#mano p{margin:0;font-size:14px;color:#cdbda4;white-space:pre-wrap}
-#mano div{gap:5px}
-#mano .tile{width:36px;height:70px;min-height:0;padding:0;border-radius:6px}
-#mano .tile svg{display:block;width:100%;height:100%}
-#mano .tile:disabled{opacity:.5}
-#mano .tile:not(:disabled){box-shadow:0 0 0 2px #ff5b35}
-#mano .tile.sel{transform:translateY(-5px);background:#ffe3b0}
-#dlg>div{display:block;width:min(420px,100%);max-height:100%;overflow:auto}
-#dlg h2{margin:0 0 10px;font:italic 500 26px/1.1 Newsreader,Georgia,serif;text-align:center}
-#dlg ul{margin:0 0 12px;padding-left:20px;display:grid;gap:8px;line-height:1.45}
-#dlg p{margin:0 0 12px;text-align:center}
-#dlg .sorteo{font-weight:500;padding:10px;border-radius:10px;background:#e9dec8}
-#dlg .fila{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-bottom:12px}
-#dlg .fila p{margin:0}
-#dlg [aria-pressed=true]{background:var(--ink);color:var(--paper)}
-.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:8px}
-#dlgL{margin-bottom:10px}
-#dlg h3{margin:4px 0 8px;font:500 15px/1.2 inherit;font-family:inherit;color:#6b5a4c}
-#mano .mias{max-height:150px;overflow-y:auto;padding-bottom:4px}
-#mano .naipe{width:50px;height:71px;min-height:0;padding:0;border-radius:6px;overflow:hidden;flex:none}
-#mano .naipe img{display:block;width:100%;height:100%}
-#mano .naipe:disabled{opacity:.55}
-#mano .naipe:not(:disabled){box-shadow:0 0 0 2px #ff5b35}
-#mano .naipe.sel{transform:translateY(-5px);box-shadow:0 0 0 3px #e9c98f}
-#confeti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#triunfo{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:max-content;max-width:92%;padding:14px 28px;border-radius:16px;background:rgba(244,236,220,.96);color:#1c1512;text-align:center;font:italic 500 clamp(30px,6vw,52px)/1.05 Newsreader,Georgia,serif;box-shadow:0 10px 50px rgba(0,0,0,.6);pointer-events:none;animation:triunfo .7s cubic-bezier(.2,1.6,.4,1) both}
-@keyframes triunfo{from{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(-6deg)}}
-@media (prefers-reduced-motion:reduce){#triunfo{animation:none}}
-#chat{position:fixed;right:0;bottom:0;z-index:4;display:flex;flex-direction:column;width:min(360px,100%);height:min(460px,55vh);background:var(--paper);color:var(--ink);border-radius:16px 16px 0 0;box-shadow:0 -8px 40px rgba(0,0,0,.5)}
-#chatH{display:flex;justify-content:space-between;align-items:center;padding:10px 12px 8px 16px;border-bottom:1px solid var(--rule)}
-#chatH h2{margin:0;font:italic 500 24px/1 Newsreader,Georgia,serif}
-#chatH button{min-height:38px}
-#chatL{flex:1;overflow-y:auto;margin:0;padding:12px;list-style:none;display:flex;flex-direction:column;gap:8px}
-#chatL li{align-self:flex-start;max-width:85%;padding:7px 12px;border-radius:12px;background:#e4d6bb;overflow-wrap:anywhere;line-height:1.35}
-#chatL b{display:block;font-size:13px;color:#6b5a4c}
-#chatL .mio{align-self:flex-end;background:#f0cf90}
-#chatL .vacio{align-self:center;background:none;color:#6b5a4c}
-#chatF{display:flex;gap:8px;padding:10px 12px;padding-bottom:max(10px,env(safe-area-inset-bottom));border-top:1px solid var(--rule)}
-#chatT{flex:1;font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(--rule);border-radius:10px;background:#fffaf0;color:var(--ink)}
-#globo{position:absolute;right:12px;bottom:12px;max-width:min(320px,calc(100% - 24px));padding:10px 14px;text-align:left;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow-wrap:anywhere;box-shadow:0 4px 20px rgba(0,0,0,.5)}
-#menu #sonido{display:grid;place-items:center;width:44px;padding:0}
-#sonido[aria-pressed=true] .no,#sonido[aria-pressed=false] .si{display:none}
-@media (max-width:420px){#menu{gap:5px;padding:10px 6px 0}#menu button{padding:0 9px;font-size:14px}}
-#menu{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:10px 12px 0}
-#menu button{background:none;border-color:#7d6a55;color:var(--paper)}
-#menu #juego{background:var(--paper);color:var(--ink)}
-#juego::after{content:"";display:inline-block;margin-left:8px;border:5px solid transparent;border-top-color:currentColor;transform:translateY(3px)}
-#nota{margin:0;min-height:22px;padding:0 16px 6px;text-align:center;font-size:15px;color:var(--brass,#e9c98f)}
-#accion,#mano div{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:6px 12px 0}
-#accion:empty{display:none}
-button.fuerte{background:#e9c98f;border-color:#e9c98f}
-button.fuerte:hover{background:#f4dcae}
-#mano{padding:6px 8px 0;text-align:center}
-#mano p{margin:0;font-size:14px;color:#cdbda4;white-space:pre-wrap}
-#mano div{gap:5px}
-#mano .tile{width:36px;height:70px;min-height:0;padding:0;border-radius:6px}
-#mano .tile svg{display:block;width:100%;height:100%}
-#mano .tile:disabled{opacity:.5}
-#mano .tile:not(:disabled){box-shadow:0 0 0 2px #ff5b35}
-#mano .tile.sel{transform:translateY(-5px);background:#ffe3b0}
-#dlg>div{display:block;width:min(420px,100%);max-height:100%;overflow:auto}
-#dlg h2{margin:0 0 10px;font:italic 500 26px/1.1 Newsreader,Georgia,serif;text-align:center}
-#dlg ul{margin:0 0 12px;padding-left:20px;display:grid;gap:8px;line-height:1.45}
-#dlg p{margin:0 0 12px;text-align:center}
-#dlg .sorteo{font-weight:500;padding:10px;border-radius:10px;background:#e9dec8}
-#dlg .fila{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-bottom:12px}
-#dlg .fila p{margin:0}
-#dlg [aria-pressed=true]{background:var(--ink);color:var(--paper)}
-.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:8px}
-#dlgL{margin-bottom:10px}
-#dlg h3{margin:4px 0 8px;font:500 15px/1.2 inherit;font-family:inherit;color:#6b5a4c}
-#mano .dinero{font-size:15px;color:#e9c98f}
-#mano .valor,#mano .rapidas button{min-height:40px;padding:0 11px;font-size:14px}
-#mano div p{align-self:center;color:#cdbda4}
-#mano .valor[aria-pressed=true]{background:#e9c98f;box-shadow:0 0 0 2px #ff5b35}
-#mano .rapidas .rojo{background:#a3241a;border-color:#a3241a;color:#fff}
-#mano .rapidas .negro{background:#000;border-color:#7d6a55;color:#fff}
-#mano .mias{max-height:150px;overflow-y:auto;padding-bottom:4px}
-#mano .naipe{width:50px;height:71px;min-height:0;padding:0;border-radius:6px;overflow:hidden;flex:none}
-#mano .naipe img{display:block;width:100%;height:100%}
-#mano .naipe:disabled{opacity:.55}
-#mano .naipe:not(:disabled){box-shadow:0 0 0 2px #ff5b35}
-#mano .naipe.sel{transform:translateY(-5px);box-shadow:0 0 0 3px #e9c98f}
-#confeti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#triunfo{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:max-content;max-width:92%;padding:14px 28px;border-radius:16px;background:rgba(244,236,220,.96);color:#1c1512;text-align:center;font:italic 500 clamp(30px,6vw,52px)/1.05 Newsreader,Georgia,serif;box-shadow:0 10px 50px rgba(0,0,0,.6);pointer-events:none;animation:triunfo .7s cubic-bezier(.2,1.6,.4,1) both}
-@keyframes triunfo{from{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(-6deg)}}
-@media (prefers-reduced-motion:reduce){#triunfo{animation:none}}
-#chat{position:fixed;right:0;bottom:0;z-index:4;display:flex;flex-direction:column;width:min(360px,100%);height:min(460px,55vh);background:var(--paper);color:var(--ink);border-radius:16px 16px 0 0;box-shadow:0 -8px 40px rgba(0,0,0,.5)}
-#chatH{display:flex;justify-content:space-between;align-items:center;padding:10px 12px 8px 16px;border-bottom:1px solid var(--rule)}
-#chatH h2{margin:0;font:italic 500 24px/1 Newsreader,Georgia,serif}
-#chatH button{min-height:38px}
-#chatL{flex:1;overflow-y:auto;margin:0;padding:12px;list-style:none;display:flex;flex-direction:column;gap:8px}
-#chatL li{align-self:flex-start;max-width:85%;padding:7px 12px;border-radius:12px;background:#e4d6bb;overflow-wrap:anywhere;line-height:1.35}
-#chatL b{display:block;font-size:13px;color:#6b5a4c}
-#chatL .mio{align-self:flex-end;background:#f0cf90}
-#chatL .vacio{align-self:center;background:none;color:#6b5a4c}
-#chatF{display:flex;gap:8px;padding:10px 12px;padding-bottom:max(10px,env(safe-area-inset-bottom));border-top:1px solid var(--rule)}
-#chatT{flex:1;font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(--rule);border-radius:10px;background:#fffaf0;color:var(--ink)}
-#globo{position:absolute;right:12px;bottom:12px;max-width:min(320px,calc(100% - 24px));padding:10px 14px;text-align:left;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow-wrap:anywhere;box-shadow:0 4px 20px rgba(0,0,0,.5)}
-#menu #sonido{display:grid;place-items:center;width:44px;padding:0}
-#sonido[aria-pressed=true] .no,#sonido[aria-pressed=false] .si{display:none}
-@media (max-width:420px){#menu{gap:5px;padding:10px 6px 0}#menu button{padding:0 9px;font-size:14px}}
 #menu{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:10px 12px 0}
 #menu button{background:none;border-color:#7d6a55;color:var(--paper)}
 #menu #juego{background:var(--paper);color:var(--ink)}
@@ -2488,12 +2227,12 @@ function Escoba(seed,n){
   gana.forEach((g,j)=>{const [x,z]=esquina(j,n);l.push(letrero(j,x,z+(z>0?-1.45:1.45)));g.slice(-3).forEach((c,i)=>l.push(carta(c,x+i*.05,z,{p:[x+i*.05,.012+i*.03,z],s:1.35,r:[0,0,Math.PI],late:1})))});return l};
  return s}
 
-/* Casita robada: con una carta igual te llevas la de la mesa o la casita entera de otro. */
+/* Robaíto: con una carta igual te llevas la del medio o el montón entero de otro. */
 function Casita(seed,n){
  const r=azar(seed),mazo=mezcla(INGLESA(),r),s={turn:Math.floor(r()*n),manos:[...Array(n)].map(()=>mazo.splice(0,4))},mesa=mazo.splice(0,4),casa=[...Array(n)].map(()=>[]);let nota='';const cima=j=>casa[j][casa[j].length-1];
- s.moves=()=>s.manos[s.turn].flatMap(c=>{const l=[],j=s.turn,ig=mesa.filter(x=>numC(x)===numC(c));casa.forEach((h,i)=>{if(i!==j&&h.length&&numC(cima(i))===numC(c))l.push({name:c+'>'+i,t:[c,''+i],c,de:i,et:`Robar la casita de ${jug(i)} (${h.length})`})});
-   if(ig.length)l.push({name:c+'=',t:[c,'mesa'],c,ig,et:`Llevar ${ig.map(dice).join(' y ')}`});if(casa[j].length&&numC(cima(j))===numC(c))l.push({name:c+'+',t:[c,'mia'],c,ig:[],et:'Ponerla en tu casita'});return l.length?l:[{name:c,t:[c],c}]});
- s.play=m=>{const j=s.turn;s.manos[j].splice(s.manos[j].indexOf(m.c),1);if(m.de!==undefined){casa[j].push(...casa[m.de].splice(0),m.c);nota=`${jug(j)} le robó la casita a ${jug(m.de)}`}else if(m.ig){m.ig.forEach(c=>mesa.splice(mesa.indexOf(c),1));casa[j].push(...m.ig,m.c);nota=`${jug(j)} agrandó su casita`}else{mesa.push(m.c);nota=''}
+ s.moves=()=>s.manos[s.turn].flatMap(c=>{const l=[],j=s.turn,ig=mesa.filter(x=>numC(x)===numC(c));casa.forEach((h,i)=>{if(i!==j&&h.length&&numC(cima(i))===numC(c))l.push({name:c+'>'+i,t:[c,''+i],c,de:i,et:`Robar el montón de ${jug(i)} (${h.length})`})});
+   if(ig.length)l.push({name:c+'=',t:[c,'mesa'],c,ig,et:`Robar ${ig.map(dice).join(' y ')}`});if(casa[j].length&&numC(cima(j))===numC(c))l.push({name:c+'+',t:[c,'mia'],c,ig:[],et:'Ponerla en tu montón'});return l.length?l:[{name:c,t:[c],c}]});
+ s.play=m=>{const j=s.turn;s.manos[j].splice(s.manos[j].indexOf(m.c),1);if(m.de!==undefined){casa[j].push(...casa[m.de].splice(0),m.c);nota=`${jug(j)} le robó todo a ${jug(m.de)}`}else if(m.ig){m.ig.forEach(c=>mesa.splice(mesa.indexOf(c),1));casa[j].push(...m.ig,m.c);nota=`${jug(j)} ${m.ig.length?'robó del medio':'agrandó su montón'}`}else{mesa.push(m.c);nota=''}
   s.turn=(j+1)%n;if(s.manos.every(h=>!h.length)&&mazo.length)s.manos.forEach(h=>h.push(...mazo.splice(0,4)))};
  s.over=l=>{if(l.length)return;const t=casa.map(c=>c.length),m=Math.max(...t),w=t.map((x,i)=>x===m?i:-1).filter(i=>i>=0);return {w:w.length>1?[]:w,why:'Cartas. '+cuentas(t,n)}};
  s.note=()=>nota;
@@ -2515,7 +2254,7 @@ Object.assign(JUEGOS,{
  ocholoco:{n:'Ocho loco',f:OchoLoco,...CARTAS,oculto:1,tut:['Juega una carta del mismo palo o número que la de la mesa.','Los ochos sirven siempre, y con ellos eliges el palo que sigue.','Si no tienes, robas una; si tampoco sirve, pasas. Gana quien se quede sin cartas.']},
  brisca:{n:'Brisca',f:Brisca,...CARTAS,oculto:1,tut:['Cada quien juega una carta. Gana la baza el triunfo más alto o, si no hay, la más alta del palo que salió.','Valen: as 11, tres 10, rey 4, caballo 3 y sota 2. Las demás, nada.','No hay que seguir el palo. De 4 se juega en parejas, 1 y 3 contra 2 y 4. Gana quien suma más puntos.']},
  escoba:{n:'Escoba',f:Escoba,...CARTAS,oculto:1,tut:['Con una carta tuya y las de la mesa tienes que sumar 15, y te las llevas. Sota 8, caballo 9, rey 10.','Si tu carta no suma 15, se queda en la mesa. Si dejas la mesa vacía, es escoba: 1 punto.','Al final dan 1 punto: más cartas, más oros, más sietes y el siete de oros.']},
- casita:{n:'Casita robada',f:Casita,...CARTAS,oculto:1,tut:['Si tienes una carta igual a una de la mesa, te la llevas a tu casita.','Si tienes una igual a la de arriba de la casita de otro, se la robas entera.','Gana quien tenga más cartas al final.']},
+ casita:{n:'Robaíto',f:Casita,...CARTAS,oculto:1,tut:['Cada quien recibe 4 cartas y hay 4 en el medio. Si tienes una igual a una del medio, la robas y va a tu montón.','Tu montón queda a tu lado con la última carta destapada. Si otro tiene una igual, te lo roba completo.','Si no puedes robar, dejas una carta en el medio. Al acabarse se reparten 4 más. Gana quien tenga más cartas al final.']},
  memoria:{n:'Memoria',f:Memoria,...CARTAS,tut:['Voltea dos cartas por turno. Son par si tienen el mismo número y el mismo color.','Si aciertas, te las quedas y repites. Si no, se tapan y sigue el otro.','Gana quien junte más pares.']}
 });
 // dibujo de una carta, igual para la mesa y para la mano
