@@ -93,6 +93,46 @@ button.fuerte:hover{background:#f4dcae}
 .menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:8px}
 #dlgL{margin-bottom:10px}
 @media (max-width:420px){#menu button{padding:0 11px;font-size:14px}}
+#menu{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:10px 12px 0}
+#menu button{background:none;border-color:#7d6a55;color:var(--paper)}
+#menu #juego{background:var(--paper);color:var(--ink)}
+#juego::after{content:"";display:inline-block;margin-left:8px;border:5px solid transparent;border-top-color:currentColor;transform:translateY(3px)}
+#nota{margin:0;min-height:22px;padding:0 16px 6px;text-align:center;font-size:15px;color:var(--brass,#e9c98f)}
+#accion,#mano div{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:6px 12px 0}
+#accion:empty{display:none}
+button.fuerte{background:#e9c98f;border-color:#e9c98f}
+button.fuerte:hover{background:#f4dcae}
+#mano{padding:6px 8px 0;text-align:center}
+#mano p{margin:0;font-size:14px;color:#cdbda4;white-space:pre-wrap}
+#mano div{gap:5px}
+#mano .tile{width:36px;height:70px;min-height:0;padding:0;border-radius:6px}
+#mano .tile svg{display:block;width:100%;height:100%}
+#mano .tile:disabled{opacity:.5}
+#mano .tile:not(:disabled){box-shadow:0 0 0 2px #ff5b35}
+#mano .tile.sel{transform:translateY(-5px);background:#ffe3b0}
+#dlg>div{display:block;width:min(420px,100%);max-height:100%;overflow:auto}
+#dlg h2{margin:0 0 10px;font:italic 500 26px/1.1 Newsreader,Georgia,serif;text-align:center}
+#dlg ul{margin:0 0 12px;padding-left:20px;display:grid;gap:8px;line-height:1.45}
+#dlg p{margin:0 0 12px;text-align:center}
+#dlg .sorteo{font-weight:500;padding:10px;border-radius:10px;background:#e9dec8}
+#dlg .fila{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-bottom:12px}
+#dlg .fila p{margin:0}
+#dlg [aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:8px}
+#dlgL{margin-bottom:10px}
+#chat{position:fixed;right:0;bottom:0;z-index:4;display:flex;flex-direction:column;width:min(360px,100%);height:min(460px,55vh);background:var(--paper);color:var(--ink);border-radius:16px 16px 0 0;box-shadow:0 -8px 40px rgba(0,0,0,.5)}
+#chatH{display:flex;justify-content:space-between;align-items:center;padding:10px 12px 8px 16px;border-bottom:1px solid var(--rule)}
+#chatH h2{margin:0;font:italic 500 24px/1 Newsreader,Georgia,serif}
+#chatH button{min-height:38px}
+#chatL{flex:1;overflow-y:auto;margin:0;padding:12px;list-style:none;display:flex;flex-direction:column;gap:8px}
+#chatL li{align-self:flex-start;max-width:85%;padding:7px 12px;border-radius:12px;background:#e4d6bb;overflow-wrap:anywhere;line-height:1.35}
+#chatL b{display:block;font-size:13px;color:#6b5a4c}
+#chatL .mio{align-self:flex-end;background:#f0cf90}
+#chatL .vacio{align-self:center;background:none;color:#6b5a4c}
+#chatF{display:flex;gap:8px;padding:10px 12px;padding-bottom:max(10px,env(safe-area-inset-bottom));border-top:1px solid var(--rule)}
+#chatT{flex:1;font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(--rule);border-radius:10px;background:#fffaf0;color:var(--ink)}
+#globo{position:absolute;right:12px;bottom:12px;max-width:min(320px,calc(100% - 24px));padding:10px 14px;text-align:left;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow-wrap:anywhere;box-shadow:0 4px 20px rgba(0,0,0,.5)}
+@media (max-width:420px){#menu button{padding:0 11px;font-size:14px}}
 </style>
 </head>
 <body>
@@ -101,11 +141,12 @@ button.fuerte:hover{background:#f4dcae}
     <div id="menu"><button type="button" id="juego" aria-haspopup="dialog">Ajedrez</button><button type="button" id="reglas">Reglas</button><button type="button" id="far">Jugar a distancia</button></div>
     <h1 id="status" aria-live="polite">Juegan blancas</h1>
     <p id="nota" role="status"></p>
-    <p id="net" hidden><span id="netT" role="status"></span><button type="button" id="netL">Ver link</button></p>
+    <p id="net" hidden><span id="netT" role="status"></span><button type="button" id="netL">Ver link</button><button type="button" id="abreChat" hidden>Chat</button></p>
   </header>
   <div id="stage">
     <canvas id="c" role="img" aria-label="Tablero en 3D. Toca una pieza y luego la casilla de destino."></canvas>
     <div id="load">Preparando el tablero</div>
+    <button type="button" id="globo" hidden></button>
   </div>
   <footer>
     <div id="mano" hidden></div>
@@ -113,6 +154,11 @@ button.fuerte:hover{background:#f4dcae}
     <div id="ctl"><button id="undo" type="button">Deshacer</button><button id="flip" type="button">Girar tablero</button><button id="reset" type="button">Nueva partida</button></div>
   </footer>
 </div>
+<section id="chat" hidden aria-label="Chat de la sala">
+  <div id="chatH"><h2>Chat</h2><button type="button" id="chatX">Cerrar</button></div>
+  <ul id="chatL" aria-live="polite"></ul>
+  <form id="chatF"><input id="chatT" maxlength="300" autocomplete="off" enterkeyhint="send" placeholder="Escribe un mensaje" aria-label="Mensaje"><button class="fuerte">Enviar</button></form>
+</section>
 <div id="dlg" class="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlgT">
   <div><h2 id="dlgT"></h2><div id="dlgC"></div><input id="dlgL" hidden readonly aria-label="Link de la sala"><div id="dlgB"></div></div>
 </div>
@@ -2425,7 +2471,7 @@ const clave=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>'abcdefghij
 const abierta=c=>!!(c&&c.open),enlazado=()=>!!red&&(red.host?red.con.some(abierta):abierta(red.c)&&red.listo);
 const manda=m=>{if(red&&abierta(red.c))try{red.c.send(m)}catch(e){}},aSilla=(i,m)=>{if(abierta(red.con[i]))try{red.con[i].send(m)}catch(e){}};
 const enlace=()=>location.href.split('#')[0]+'#'+red.id;
-function recuerda(){try{sessionStorage.setItem(SALA,JSON.stringify(red.host?{id:red.id,host:true,llaves:red.llaves,...copia()}:{id:red.id,host:false,yo:red.yo}))}catch(e){}}
+function recuerda(){try{sessionStorage.setItem(SALA,JSON.stringify(red.host?{id:red.id,host:true,llaves:red.llaves,chat:red.chat,...copia()}:{id:red.id,host:false,yo:red.yo}))}catch(e){}}
 function difunde(){red.gente=[true,...[1,2,3].map(i=>!!red.llaves[i])];for(let i=1;i<4;i++)aSilla(i,{st:{modo,p:partida,gente:red.gente,silla:i,aviso:red.aviso}});red.aviso=null;recuerda();linea()}
 function muestraLink(){const b=[['Copiar link',()=>{const l=$('dlgL'),ok=()=>{$('dlgT').textContent='Link copiado. Mándalo y deja esta página abierta.'},no=()=>{l.focus();l.select()};navigator.clipboard?navigator.clipboard.writeText(l.value).then(ok,no):no();return false}]];
  if(navigator.share)b.push(['Compartir',()=>{navigator.share({title:'Juegos de mesa',text:'Juguemos',url:enlace()}).catch(()=>{});return false}]);b.push(['Cerrar']);
@@ -2433,7 +2479,7 @@ function muestraLink(){const b=[['Copiar link',()=>{const l=$('dlgL'),ok=()=>{$(
 function linea(){$('net').hidden=!red;$('far').textContent=red?'Salir':'Jugar a distancia';if(!red)return;const n=red.gente.filter(Boolean).length,on=enlazado(),j=miBando();if(red.host&&!red.fin&&!on&&!(red.peer&&red.peer.listo)){$('netT').textContent='Conectando';$('netL').hidden=false;return}
  $('netT').textContent=red.fin||(red.pido?'Esperando que acepten':on?`${n>2?n+' personas. ':''}${j<0?'Estás mirando':n>2||G().max?`Eres ${jug(red.silla)}${modo==='domino'?'':': '+nombre(j)}`:`Llevas ${nombre(j)}`}${red.host&&red.gente.some((x,i)=>i&&x&&!abierta(red.con[i]))?'. Alguien se desconectó, esperando que vuelva':''}`
   :red.host?(red.gente.some((x,i)=>i&&x)?'Se cortó la conexión. Esperando que vuelvan':'Esperando que abran el link'):!(red.peer&&red.peer.listo)?'Conectando':abierta(red.c)?'Entrando a la sala':Date.now()-red.desde>6000?'Esperando a quien creó la sala. Tiene que tener la página abierta en pantalla.':'Buscando la sala');$('netL').hidden=!red.host||n>3}
-function entra(r){calma();red={host:false,llaves:[null,null,null,null],con:[],gente:[true,!r.host,false,false],silla:r.host?0:1,fin:'',envio:0,pido:null,vistos:{},...r};
+function entra(r){calma();red={host:false,llaves:[null,null,null,null],con:[],gente:[true,!r.host,false,false],silla:r.host?0:1,fin:'',envio:0,pido:null,vistos:{},sale:[],...r,chat:Array.isArray(r.chat)?r.chat:[]};sinLeer=0;pintaChat();
  if(red.host){locales(r.partidas?r:{});if(r.modo&&Object.hasOwn(JUEGOS,r.modo))modo=r.modo;red.gente=[true,...[1,2,3].map(i=>!!red.llaves[i])]}else partidas={};abre();recuerda();conecta()}
 function conecta(){const n=red;if(!n||n.fin)return;if(!window.crypto||!crypto.subtle||!window.WebSocket){n.fin='Este navegador no permite jugar a distancia.';linea();return}
  const vivo=()=>red===n;n.desde=Date.now();
@@ -2443,13 +2489,13 @@ function conecta(){const n=red;if(!n||n.fin)return;if(!window.crypto||!crypto.su
    if(!i){c.send({lleno:1});setTimeout(()=>c.close(),1000);return}
    n.llaves[i]=yo;const v=n.con[i];n.con[i]=c;n.vistos[i]=Date.now();if(v&&v!==c)v.close();
    c.on('close',()=>{if(vivo()&&n.con[i]===c)pierde(i)});c.on('data',d=>{if(vivo()&&n.con[i]===c&&d&&typeof d==='object'){n.vistos[i]=Date.now();oyeHost(i,d)}});
-   if(!$('dlgL').hidden)$('dlg').hidden=true;red.gente[i]=true;if(nuevo&&!partida.log.length){partidas={};abre()}difunde();if(nuevo)aSilla(i,{tut:1});marca();estado()});
+   if(!$('dlgL').hidden)$('dlg').hidden=true;red.gente[i]=true;if(nuevo&&!partida.log.length){partidas={};abre()}difunde();aSilla(i,{hist:red.chat});if(nuevo)aSilla(i,{tut:1});marca();estado()});
  if(!n.host)llama();linea()}
 function llama(){const n=red;if(!n||n.fin||n.host)return;const c=n.c=n.peer.llama(n.yo);n.desde=Date.now();
  c.on('open',()=>{if(red===n){n.visto=Date.now();linea()}});c.on('close',()=>{if(red===n&&n.c===c)pierde()});c.on('data',d=>{if(red===n&&n.c===c&&d&&typeof d==='object'){n.visto=Date.now();oye(d)}})}
 function pierde(i){if(red.host){const c=red.con[i];red.con[i]=null;if(c)c.close();if(red.pido){red.pido.faltan.delete(i);cierraPedido()}}
  else{const c=red.c;red.c=null;red.listo=false;red.pido=null;if(c)c.close();const n=red;setTimeout(()=>{if(red===n&&n.c===null)llama()},300)}marca();estado()}
-setInterval(()=>{if(!red)return;const t=Date.now();if(red.host)for(let i=1;i<4;i++){if(!abierta(red.con[i]))continue;aSilla(i,{ping:1,k:partida.log.length});if(!document.hidden&&t-red.vistos[i]>16000)pierde(i)}else if(abierta(red.c)){manda({ping:1,s:partida.seed,g:modo,k:red.listo?partida.log.length:-1});if(!document.hidden&&t-red.visto>16000)pierde()}linea()},4000);
+setInterval(()=>{if(!red)return;const t=Date.now();if(red.host)for(let i=1;i<4;i++){if(!abierta(red.con[i]))continue;aSilla(i,{ping:1,k:partida.log.length});if(!document.hidden&&t-red.vistos[i]>16000)pierde(i)}else if(abierta(red.c)){manda({ping:1,s:partida.seed,g:modo,k:red.listo?partida.log.length:-1,c:red.listoChat?hora():-1});if(!document.hidden&&t-red.visto>16000)pierde()}linea()},4000);
 // al volver a la página (por ejemplo, tras mandar el link por WhatsApp) se reconecta de inmediato
 const despierta=()=>{if(document.hidden||!red||!red.peer)return;const t=Date.now()-8000;if(red.host)for(const i in red.vistos)red.vistos[i]=Math.max(red.vistos[i],t);else red.visto=Math.max(red.visto||0,t);red.peer.despierta()};
 document.addEventListener('visibilitychange',despierta);addEventListener('pageshow',despierta);addEventListener('online',despierta);
@@ -2471,12 +2517,13 @@ function hazlo(de,k,a){const n=red;if(ocupado){setTimeout(()=>{if(red===n)hazlo(
 function oyeHost(i,d){
  if(d.adios){const c=red.con[i];red.con[i]=null;red.llaves[i]=null;if(red.pido){red.pido.faltan.delete(i);cierraPedido()}if(c)c.close();if(!partida.log.length&&partida.ps.includes(i)){red.gente[i]=false;partidas={};abre()}difunde();marca();estado()}
  else if(typeof d.j==='string'){const n=red,f=()=>{if(red!==n)return;if(ocupado){setTimeout(f,60);return}if(d.g===modo&&d.s===partida.seed&&d.k===partida.log.length&&partida.ps[S.turn]===i&&!final()&&haz(d.j))difunde();else aSilla(i,{st:{modo,p:partida,gente:red.gente,silla:i}})};f()}
- else if(d.ping){if(d.k!==partida.log.length||d.s!==partida.seed||d.g!==modo)aSilla(i,{st:{modo,p:partida,gente:red.gente,silla:i}})}
+ else if(d.ch&&typeof d.ch==='object')if(red.chat.some(m=>m.i===d.ch.i))aSilla(i,{hist:red.chat});else anota(i,d.ch);
+ else if(d.ping){if(d.c!==hora())aSilla(i,{hist:red.chat});if(d.k!==partida.log.length||d.s!==partida.seed||d.g!==modo)aSilla(i,{st:{modo,p:partida,gente:red.gente,silla:i}})}
  else if(d.pide)propone(i,d.pide,d.a);else if(d.r!==undefined&&red.pido&&d.n===red.pido.n)contesta(i,!!d.r)}
 function oye(d){
  if(d.lleno){red.fin='La sala ya tiene cuatro personas.';red.peer.cierra();red.c=null;estado()}
  else if(d.adios){red.fin='Quien creó la sala salió.';red.c=null;red.peer.cierra();marca();estado()}
- else if(d.st)recibe(d.st);else if(d.tut)red.tut?0:(red.tut=1,tutorial());
+ else if(d.st)recibe(d.st);else if(d.hist)historia(d.hist);else if(d.tut)red.tut?0:(red.tut=1,tutorial());
  else if(d.q)pregunta(String(d.q).slice(0,120),ok=>manda({r:ok,n:d.n}));
  else if(d.no){red.pido=null;linea();ventana('No aceptaron',[],[['Seguir jugando']])}}
 function recibe(st){const n=red;if(ocupado&&!RM){n.cola=st;if(!n.espera)n.espera=setTimeout(function f(){if(red!==n)return;if(ocupado){n.espera=setTimeout(f,60);return}n.espera=0;recibe(n.cola)},60);return}
@@ -2485,7 +2532,7 @@ function recibe(st){const n=red;if(ocupado&&!RM){n.cola=st;if(!n.espera)n.espera
  if(igual&&q.log.length===p.log.length+1&&p.log.every((x,i)=>x===q.log[i])&&haz(q.log[q.log.length-1])){linea();return}
  if(igual&&q.log.join('|')===p.log.join('|')){marca();estado()}else{if(igual)red.pido=null;modo=st.modo;partidas={[modo]:q};abre()}
  if(st.aviso==='tut')tutorial();else if(st.aviso==='nueva')anuncia()}
-function sal(){const p=red.peer;if(red.host)for(let i=1;i<4;i++)aSilla(i,{adios:1});else manda({adios:1});clearTimeout(red.timer);red=null;setTimeout(()=>p&&p.cierra(),400);try{sessionStorage.removeItem(SALA)}catch(e){}
+function sal(){const p=red.peer;if(red.host)for(let i=1;i<4;i++)aSilla(i,{adios:1});else manda({adios:1});clearTimeout(red.timer);red=null;sinLeer=0;pintaChat();setTimeout(()=>p&&p.cierra(),400);try{sessionStorage.removeItem(SALA)}catch(e){}
  history.replaceState(null,'',location.href.split('#')[0]);locales();abre()}
 $('netL').onclick=muestraLink;
 $('far').onclick=()=>{if(ocupado)return;calma();if(red){ventana('¿Salir de la sala?',[],[['Salir',()=>{sal()}],['Seguir jugando']]);return}
@@ -2494,6 +2541,26 @@ $('far').onclick=()=>{if(ocupado)return;calma();if(red){ventana('¿Salir de la s
 const RE=/^#(j[a-z2-7]{16})$/;
 function retoma(){const h=RE.exec(location.hash);let r=null;try{r=JSON.parse(sessionStorage.getItem(SALA))}catch(e){}if(h&&!(r&&r.id===h[1]))entra({id:h[1],host:false,yo:clave(16)});else if(r&&r.id)entra(r)}
 addEventListener('hashchange',()=>{const h=RE.exec(location.hash);if(h&&!(red&&red.id===h[1]))location.reload()});
+
+/* ---------- chat ----------
+   Solo existe en la sala. Quien la creó guarda los mensajes y los reparte; cada uno se repite hasta que vuelve confirmado. */
+const hora=()=>red.chat.length?red.chat[red.chat.length-1].n:0;let sinLeer=0,globoT=0;
+function escribe(t){t=t.trim().slice(0,300);if(!t||!red)return;const m={i:clave(10),t};if(red.host){anota(0,m);return}red.sale.push(m);manda({ch:m});pintaChat()}
+function anota(s,m){if(typeof m.t!=='string'||typeof m.i!=='string'||red.chat.some(x=>x.i===m.i))return;const t=m.t.trim().slice(0,300);if(!t)return;const x={i:m.i.slice(0,20),s,t,n:hora()+1};red.chat.push(x);red.chat=red.chat.slice(-60);for(let i=1;i<4;i++)aSilla(i,{hist:[x]});recuerda();if(s)avisaChat(x);pintaChat()}
+function historia(l){if(!Array.isArray(l))return;const antes=red.listoChat;for(const x of l){if(!x||typeof x.t!=='string'||typeof x.n!=='number'||red.chat.some(y=>y.i===x.i))continue;const m={i:String(x.i),s:x.s|0,t:x.t.slice(0,300),n:x.n};red.chat.push(m);red.sale=red.sale.filter(y=>y.i!==m.i);if(antes&&m.s!==red.silla)avisaChat(m)}
+ red.listoChat=true;red.chat.sort((a,b)=>a.n-b.n);red.chat=red.chat.slice(-60);pintaChat()}
+const quien=s=>s===red.silla?'Tú':red.gente.filter(Boolean).length<3?'Tu rival':jug(s);
+function avisaChat(m){if(!$('chat').hidden)return;sinLeer++;$('globo').textContent=`${quien(m.s)}: ${m.t}`;$('globo').hidden=false;clearTimeout(globoT);globoT=setTimeout(()=>{$('globo').hidden=true},6000)}
+function pintaChat(){$('abreChat').hidden=!red;$('abreChat').textContent=sinLeer?`Chat (${sinLeer})`:'Chat';if(!red){$('chat').hidden=$('globo').hidden=true;return}if($('chat').hidden)return;
+ const ul=$('chatL'),linea=(m,espera)=>{const li=document.createElement('li'),b=document.createElement('b');b.textContent=espera?'Enviando':quien(m.s);li.className=espera||m.s===red.silla?'mio':'';li.append(b,m.t);return li};
+ ul.replaceChildren(...(red.chat.length||red.sale.length?[...red.chat.map(m=>linea(m)),...red.sale.map(m=>linea(m,1))]:[Object.assign(document.createElement('li'),{className:'vacio',textContent:'Todavía no hay mensajes.'})]));ul.scrollTop=ul.scrollHeight}
+function abreChat(si){$('chat').hidden=!si;if(si){sinLeer=0;$('globo').hidden=true;pintaChat();$('chatT').focus()}else{pintaChat();$('abreChat').focus()}}
+$('abreChat').onclick=()=>abreChat($('chat').hidden);$('globo').onclick=()=>abreChat(true);$('chatX').onclick=()=>abreChat(false);
+$('chatF').onsubmit=e=>{e.preventDefault();escribe($('chatT').value);$('chatT').value='';$('chatT').focus()};
+$('chat').addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();abreChat(false)}});
+setInterval(()=>{if(red&&!red.host&&red.sale.length)for(const m of red.sale)manda({ch:m})},2500);
+// en el celular, el chat sube junto con el teclado
+if(window.visualViewport){const sube=()=>{const v=visualViewport;$('chat').style.bottom=Math.max(0,innerHeight-v.height-v.offsetTop)+'px';$('chat').style.maxHeight=v.height*.75+'px'};visualViewport.addEventListener('resize',sube);visualViewport.addEventListener('scroll',sube)}
 
 /* ---------- mensajes entre navegadores ----------
    Todo pasa por servidores públicos de mensajes (MQTT sobre WebSocket seguro), no por una conexión directa,
