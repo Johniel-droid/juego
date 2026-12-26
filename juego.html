@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Juegos de mesa</title>
-<meta name="version" content="270bbfd498d5">
+<meta name="version" content="3f0e36206ea9">
 <meta name="claude:search" content="Juegos de mesa y de cartas en 3D: ajedrez, ajedrez 960, damas, reversi, el zorro y los perros, cuatro en línea, molino, gomoku, backgammon, dominó, parchís, serpientes y escaleras, ocho loco, brisca, escoba, robaíto, memoria, 3 y 2, póker, blackjack y ruleta con fichas de mentira. Para dos personas en el mismo dispositivo, o hasta cuatro en cartas, dominó, parchís y serpientes. Cada juego abre con un tutorial corto. También: chess, checkers, board games, ludo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2576,7 +2576,7 @@ function toca(cs){if(ocupado||pend||final()||!puedo())return;calma();const l=jug
  const prim=new Set(l.map(m=>m.t[0])),sig=new Set(l.filter(va).map(m=>m.t[sel.length]));
  if(sel.length){if(sig.has(cs[0])){elige(cs[0]);return}const otra=prim.has(cs[0])&&cs[0]!==sel[0];const c=!otra&&cs.find(x=>sig.has(x));if(c){elige(c);return}const era=sel[0];sel=[];const n=cs.find(x=>prim.has(x));if(n&&n!==era){elige(n);return}suelta();return}
  const c=cs.find(x=>prim.has(x));if(c)elige(c)}
-function haz(name){const m=jugadas().find(m=>m.name===name);if(!m||!aplica(S,m))return false;partida.log.push(m.name);S.recien=!!final();sel=[];pend=null;$('promo').hidden=true;pinta(true,refresca);estado();return true}
+function haz(name){const m=jugadas().find(m=>m.name===name);const antes=S.turn;if(!m||!aplica(S,m))return false;partida.log.push(m.name);suenaJugada(m,antes);S.recien=!!final();sel=[];pend=null;$('promo').hidden=true;pinta(true,refresca);estado();return true}
 function monta(){finFiesta();S=repite(partida,modo);sel=[];pend=null;$('promo').hidden=true;for(const k in TABLEROS)TABLEROS[k].visible=false;const t=G().t;if(!TABLEROS[t]){Es.add(TABLEROS[t]=HACER[t](ZONAS[t]=[]))}TABLEROS[t].visible=true;
  for(const m of mallas.values())Es.remove(m.o);mallas=new Map();encuadra();pinta(false);refresca()}
 
@@ -2620,7 +2620,7 @@ function estado(){if(ocupado&&S.suspenso){$('nota').textContent=S.suspenso;$('ac
  $('accion').replaceChildren(...act.map(m=>boton(m.act,()=>envia(m),'fuerte')),...[...ops].map(([c,m])=>boton(m.et,()=>elige(c),'fuerte')));mano();
  $('undo').hidden=!!G().sinUndo;$('undo').disabled=red?!cuantas(red.silla):!partida.log.length;$('juego').textContent=G().n;$('reset').disabled=!partida.log.length&&!red;linea()}
 const boton=(t,f,c='')=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.className=c;b.onclick=f;return b};
-function refresca(){S.suspenso=false;if(ultTurno!==S.turn){ultTurno=S.turn;velo=true}const a=az();if(a!==mirada&&(red||!final()))gira(a);marca();estado();if(S.recien){S.recien=false;celebra()}}
+function refresca(){S.suspenso=false;if(ultTurno!==S.turn){if(red&&ultTurno!==null&&partida.ps[S.turn]===red.silla&&!final())toque('turno',.1);ultTurno=S.turn;velo=true}const a=az();if(a!==mirada&&(red||!final()))gira(a);marca();estado();if(S.recien){S.recien=false;celebra()}}
 // fichas de dominó: en un mismo dispositivo quedan tapadas hasta que las pide quien juega
 function mano(){const el=$('mano');el.hidden=!G().oculto&&!S.dinero;if(el.hidden)return;const o=final(),j=red?miBando():S.turn,l=[];
  if(S.dinero){l.push(Object.assign(parrafo(S.dinero.map((x,i)=>`${red?(partida.ps[i]===red.silla?'Tú':mayus(persona(partida.ps[i]))):jug(i)}: ${x||S.puesto(i)?plata(x)+(S.puesto(i)?` (apostó ${plata(S.puesto(i))})`:''):'sin dinero'}`).join('   ')),{className:'dinero'}));
@@ -2765,7 +2765,7 @@ function anota(s,m){if(typeof m.t!=='string'||typeof m.i!=='string'||red.chat.so
 function historia(l){if(!Array.isArray(l))return;const antes=red.listoChat;for(const x of l){if(!x||typeof x.t!=='string'||typeof x.n!=='number'||red.chat.some(y=>y.i===x.i))continue;const m={i:String(x.i),s:x.s|0,t:x.t.slice(0,300),n:x.n};red.chat.push(m);red.sale=red.sale.filter(y=>y.i!==m.i);if(antes&&m.s!==red.silla)avisaChat(m)}
  red.listoChat=true;red.chat.sort((a,b)=>a.n-b.n);red.chat=red.chat.slice(-60);pintaChat()}
 const quien=s=>s===red.silla?'Tú':red.gente.filter(Boolean).length<3?'Tu rival':jug(s);
-function avisaChat(m){if(!$('chat').hidden)return;sinLeer++;$('globo').textContent=`${quien(m.s)}: ${m.t}`;$('globo').hidden=false;clearTimeout(globoT);globoT=setTimeout(()=>{$('globo').hidden=true},6000)}
+function avisaChat(m){toque('chat');if(!$('chat').hidden)return;sinLeer++;$('globo').textContent=`${quien(m.s)}: ${m.t}`;$('globo').hidden=false;clearTimeout(globoT);globoT=setTimeout(()=>{$('globo').hidden=true},6000)}
 function pintaChat(){$('abreChat').hidden=!red;$('abreChat').textContent=sinLeer?`Chat (${sinLeer})`:'Chat';if(!red){$('chat').hidden=$('globo').hidden=true;return}if($('chat').hidden)return;
  const ul=$('chatL'),linea=(m,espera)=>{const li=document.createElement('li'),b=document.createElement('b');b.textContent=espera?'Enviando':quien(m.s);li.className=espera||m.s===red.silla?'mio':'';li.append(b,m.t);return li};
  ul.replaceChildren(...(red.chat.length||red.sale.length?[...red.chat.map(m=>linea(m)),...red.sale.map(m=>linea(m,1))]:[Object.assign(document.createElement('li'),{className:'vacio',textContent:'Todavía no hay mensajes.'})]));ul.scrollTop=ul.scrollHeight}
@@ -2831,11 +2831,38 @@ class Buzon{
  cierra(){this.cola.then(()=>{this.fin=true;this.canales.forEach(c=>c.cierra());for(const c of this.con.values()){clearInterval(c.r)}})}}
 /* ---------- celebración ---------- */
 let audio=null,sonido=true;try{sonido=localStorage.getItem('juegos-sonido')!=='no'}catch(e){}
-// los navegadores solo dejan sonar después de un toque
-const despiertaAudio=()=>{try{audio??=new (window.AudioContext||window.webkitAudioContext)();if(audio.state!=='running')audio.resume()}catch(e){}};
-for(const e of ['pointerdown','keydown','touchend'])addEventListener(e,despiertaAudio,true);
-function nota(f,t,d,v=.16,tipo='triangle'){const a=audio,o=a.createOscillator(),g=a.createGain(),i=a.currentTime+t;o.type=tipo;o.frequency.value=f;g.gain.setValueAtTime(0,i);g.gain.linearRampToValueAtTime(v,i+.015);g.gain.exponentialRampToValueAtTime(.0008,i+d);o.connect(g).connect(a.destination);o.start(i);o.stop(i+d+.05)}
-function suena(como){if(!sonido||!audio||audio.state!=='running')return;
+// los navegadores solo dejan sonar después de un toque; en iPhone, además, hay que pedir que suene con el modo silencio puesto
+let mudo=null;
+function wavMudo(){const n=800,b=new ArrayBuffer(44+n),d=new DataView(b),t=(o,s)=>[...s].forEach((c,i)=>d.setUint8(o+i,c.charCodeAt(0)));t(0,'RIFF');d.setUint32(4,36+n,true);t(8,'WAVEfmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,8000,true);d.setUint32(28,8000,true);d.setUint16(32,1,true);d.setUint16(34,8,true);t(36,'data');d.setUint32(40,n,true);for(let i=0;i<n;i++)d.setUint8(44+i,128);return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
+const despiertaAudio=()=>{if(!sonido)return;try{if(!audio){audio=new (window.AudioContext||window.webkitAudioContext)();salida=audio.createGain();salida.gain.value=1.5;const c=audio.createDynamicsCompressor();salida.connect(c).connect(audio.destination)}
+  if(audio.state!=='running')audio.resume();if(navigator.audioSession)navigator.audioSession.type='playback';else if(!mudo&&/iPhone|iPad|iPod/.test(navigator.userAgent)){mudo=new Audio(wavMudo());mudo.loop=true;mudo.setAttribute('playsinline','');mudo.play().catch(()=>{mudo=null})}}catch(e){}};
+for(const e of ['pointerdown','pointerup','click','touchend','keydown'])addEventListener(e,despiertaAudio,true);
+document.addEventListener('visibilitychange',()=>{if(mudo)document.hidden?mudo.pause():mudo.play().catch(()=>{})});
+let salida=null,ruidoB=null;
+function nota(f,t,d,v=.16,tipo='triangle',f2=0){const a=audio,o=a.createOscillator(),g=a.createGain(),i=a.currentTime+t;o.type=tipo;o.frequency.setValueAtTime(f,i);if(f2)o.frequency.exponentialRampToValueAtTime(f2,i+d);g.gain.setValueAtTime(0,i);g.gain.linearRampToValueAtTime(v,i+Math.min(.015,d/4));g.gain.exponentialRampToValueAtTime(.0008,i+d);o.connect(g).connect(salida);o.start(i);o.stop(i+d+.05)}
+function ruido(t,d,v,fr,q=1,tipo='bandpass'){const a=audio;if(!ruidoB){ruidoB=a.createBuffer(1,a.sampleRate,a.sampleRate);const x=ruidoB.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1}const s=a.createBufferSource(),l=a.createBiquadFilter(),g=a.createGain(),i=a.currentTime+t;s.buffer=ruidoB;l.type=tipo;l.frequency.value=fr;l.Q.value=q;g.gain.setValueAtTime(v,i);g.gain.exponentialRampToValueAtTime(.0008,i+d);s.connect(l).connect(g).connect(salida);s.start(i,Math.random()*.5,d+.05)}
+const golpe=(t,v=1,tono=1)=>{ruido(t,.05,.5*v,1700*tono,1.2);nota(210*tono,t,.09,.35*v,'sine',120*tono)};
+const SONIDOS={
+ ficha:t=>golpe(t),captura:t=>{golpe(t,1,1.2);golpe(t+.09,1.2,.75)},domino:t=>{ruido(t,.04,.7,2600,1.5);golpe(t,.9,1.5)},
+ carta:t=>{ruido(t,.13,.35,3200,.7);ruido(t+.1,.04,.3,1400,1)},reparte:t=>{for(let i=0;i<6;i++)ruido(t+i*.09,.07,.3,3000+i*120,.8)},
+ fichas:t=>{for(let i=0;i<4;i++){const f=2600+Math.random()*1500;nota(f,t+i*.055+Math.random()*.02,.07,.1,'sine');ruido(t+i*.055,.03,.18,f,3)}},
+ dados:t=>{let x=t;for(let i=0;i<9;i++){golpe(x,.75-i*.055,1.3+Math.random()*.7);x+=.045+i*.011}},
+ ruleta:t=>{let x=0;for(let i=0;x<3.4;i++){ruido(t+x,.025,.3,3600,4);x+=.045+.32*(x/3.5)**3}golpe(t+3.55,1,1.8);nota(880,t+3.65,.5,.12,'sine')},
+ sube:t=>{for(let i=0;i<6;i++)nota(392*2**(i*2/12),t+i*.08,.16,.13)},baja:t=>nota(620,t,.7,.14,'sawtooth',130),
+ jaque:t=>{nota(660,t,.16,.16);nota(880,t+.12,.3,.16)},turno:t=>{nota(587,t,.14,.12,'sine');nota(880,t+.11,.28,.12,'sine')},chat:t=>{nota(700,t,.08,.14,'sine',1100);nota(1100,t+.08,.12,.1,'sine')}};
+const conAudio=f=>{if(!sonido||!audio)return;const ya=()=>{try{f()}catch(e){}};if(audio.state==='running')ya();else{const p=audio.resume();p&&p.then(()=>{if(audio.state==='running')ya()}).catch(()=>{})}};
+const toque=(q,t=0)=>conAudio(()=>SONIDOS[q](t));
+// qué suena con cada jugada; las piezas suenan cuando llegan a su casilla
+function suenaJugada(m,antes){const n=m.name,fin=RM?0:.36,nt=S.note?S.note(crudas(),[]):'';
+ if(S.suspenso){toque('ruleta',RM?0:.05);return}
+ if(m.act&&/dado/.test(m.act)){toque('dados');if(modo==='serpientes'){const q=RM?.6:1+.21*((S.trail&&Object.values(S.trail)[0]||[]).length-1);if(/sube/.test(nt))toque('sube',q);else if(/baja/.test(nt))toque('baja',q)}return}
+ if(m.val){toque('fichas');return}
+ if(G().casino||G().cartas){if(/Repartir/.test(m.act||''))toque('reparte');else if(S.dinero&&/^(a\d|s\d|va|doblar)/.test(n)&&!/^Pasar/.test(m.act||'')){toque('fichas');if(modo!=='poker'&&S.turn!==antes)toque('reparte',.25)}else if(n==='plantar'||n==='no'||n==='listo'||/^Pasar/.test(m.act||''))toque('ficha');else if(n!=='quitar')toque('carta');return}
+ if(modo==='domino'){toque(m.act?'carta':'domino',m.act?0:fin);return}
+ const cam=S.trail?Math.max(...Object.values(S.trail).map(x=>x.length)):1;toque(m.cap?'captura':'ficha',RM?0:cam>8?.13*cam:cam>2?.21*cam:cam>1?.38*cam:fin);
+ if(S.alert&&S.alert()&&!final())toque('jaque',fin+.15)}
+function suena(como){conAudio(()=>melodia(como))}
+function melodia(como){
  if(como==='gana'){[[523,0,.18],[659,.13,.18],[784,.26,.18],[1047,.39,.3],[784,.62,.16],[1047,.75,.9]].forEach(([f,t,d])=>{nota(f,t,d);nota(f*2,t,d*.7,.04,'sine')});[[523,.75],[659,.75],[784,.75]].forEach(([f,t])=>nota(f,t,1.1,.09));for(let i=0;i<9;i++)nota(1568+Math.random()*1500,1+i*.09,.25,.03,'sine')}
  else if(como==='pierde')[[392,0,.3],[349,.24,.3],[294,.48,.7]].forEach(([f,t,d])=>nota(f,t,d,.12,'sine'));else [[440,0,.3],[440,.25,.5]].forEach(([f,t,d])=>nota(f,t,d,.1,'sine'))}
 let papel=0;
@@ -2853,7 +2880,7 @@ function celebra(){const o=final();if(!o)return;const mio=red&&o.w.includes(miBa
   if(d.k==='k'&&d.c!==w&&/Jaque mate/.test(o.why||''))tweens.push({o:m.o,pts:[p,p.clone().setY(.3)],r0:r,r1:[r[0],r[1],Math.PI/2],s0:s,s1:s,t0:performance.now()+200,dur:700,lift:.1});
   else if(d.k!=='dado'&&d.k!=='carta'&&de(d)){for(let k=0;k<3;k++)tweens.push({o:m.o,pts:[p,p],r0:r,r1:r,s0:s,s1:s,t0:performance.now()+300+i*45+k*520,dur:480,lift:modo==='cuatro'?.18:.55});i++}}}
 const pintaSonido=()=>{$('sonido').setAttribute('aria-pressed',sonido);$('sonido').title=sonido?'Sonido activado':'Sonido apagado'};pintaSonido();
-$('sonido').onclick=()=>{sonido=!sonido;try{localStorage.setItem('juegos-sonido',sonido?'si':'no')}catch(e){}pintaSonido();if(sonido){despiertaAudio();setTimeout(()=>{if(sonido&&audio&&audio.state==='running')nota(784,0,.25)},60)}};
+$('sonido').onclick=()=>{sonido=!sonido;try{localStorage.setItem('juegos-sonido',sonido?'si':'no')}catch(e){}pintaSonido();if(sonido){despiertaAudio();setTimeout(()=>toque('turno'),60)}};
 /* ---------- arranque ---------- */
 if(window.claude)$('far').hidden=true; // la vista de Claude no permite conexiones entre navegadores
 function empieza(d){locales(d&&d.partidas?d:null);abre();ro.observe(stage);$('load').remove();requestAnimationFrame(bucle);if(!window.claude)retoma();buscaNueva()}
