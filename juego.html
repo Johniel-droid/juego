@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Juegos de mesa</title>
+<meta name="version" content="25873bc8f361">
 <meta name="claude:search" content="Juegos de mesa y de cartas en 3D: ajedrez, ajedrez 960, damas, reversi, el zorro y los perros, cuatro en línea, molino, gomoku, backgammon, dominó, parchís, serpientes y escaleras, ocho loco, brisca, escoba, robaíto, memoria, 3 y 2, póker, blackjack y ruleta con fichas de mentira. Para dos personas en el mismo dispositivo, o hasta cuatro en cartas, dominó, parchís y serpientes. Cada juego abre con un tutorial corto. También: chess, checkers, board games, ludo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,6 +41,7 @@ button:focus-visible{outline:2px solid var(--route);outline-offset:2px}
 #menu{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:10px 12px 0}
 #menu button{background:none;border-color:#7d6a55;color:var(--paper)}
 #menu #juego{background:var(--paper);color:var(--ink)}
+#menu #nueva{background:#ff5b35;border-color:#ff5b35;color:#1c0a04}
 #juego::after{content:"";display:inline-block;margin-left:8px;border:5px solid transparent;border-top-color:currentColor;transform:translateY(3px)}
 #nota{margin:0;min-height:22px;padding:0 16px 6px;text-align:center;font-size:15px;color:var(--brass,#e9c98f)}
 #accion,#mano div{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:6px 12px 0}
@@ -102,7 +104,7 @@ button.fuerte:hover{background:#f4dcae}
 <body>
 <div id="app">
   <header>
-    <div id="menu"><button type="button" id="juego" aria-haspopup="dialog">Ajedrez</button><button type="button" id="reglas">Reglas</button><button type="button" id="sonido" aria-label="Sonido"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="si" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/><path class="no" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button><button type="button" id="far">Jugar a distancia</button></div>
+    <div id="menu"><button type="button" id="juego" aria-haspopup="dialog">Ajedrez</button><button type="button" id="reglas">Reglas</button><button type="button" id="sonido" aria-label="Sonido"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="si" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/><path class="no" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button><button type="button" id="far">Jugar a distancia</button><button type="button" id="nueva" class="fuerte" hidden>Actualizar</button></div>
     <h1 id="status" aria-live="polite">Juegan blancas</h1>
     <p id="nota" role="status"></p>
     <p id="net" hidden><span id="netT" role="status"></span><button type="button" id="netL">Ver link</button><button type="button" id="abreChat" hidden>Chat</button></p>
@@ -2637,7 +2639,7 @@ function dibujo(t){const N='http://www.w3.org/2000/svg',s=document.createElement
 
 /* ---------- ventanas ---------- */
 function ventana(titulo,cuerpo,botones,url){$('dlgT').textContent=titulo;$('dlgC').replaceChildren(...cuerpo);$('dlgL').hidden=!url;$('dlgL').value=url||'';
- $('dlgB').replaceChildren(...botones.map(([t,f],i)=>boton(t,()=>{if(!f||f()!==false)$('dlg').hidden=true},i?'':'fuerte')));$('dlg').hidden=false;$('dlg').firstElementChild.scrollTop=0;($('dlgB').firstChild||$('dlgC').querySelector('button')).focus()}
+ $('dlgB').replaceChildren(...botones.map(([t,f],i)=>boton(t,()=>{if(!f||f()!==false)$('dlg').hidden=true},i?'':'fuerte')));$('dlg').hidden=false;($('dlgB').firstChild||$('dlgC').querySelector('button')).focus({preventScroll:true});$('dlg').firstElementChild.scrollTop=0}
 const parrafo=t=>{const p=document.createElement('p');p.textContent=t;return p};
 const sorteo=()=>{if(red){const j=miBando();return j<0?'En esta partida miras.':G().sorteo?`Sorteo: te tocaron las ${nombre(j)}.`:partida.ps.length>2||G().max?`Eres ${nombre(j)}.`:`Llevas ${nombre(j)}.`}
  return G().max?'':`${G().sorteo?'Sorteo: ':''}${partida.ps.map((s,j)=>[s,`${jug(s)} lleva ${nombre(j)}`]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join(' y ')}.`};
@@ -2775,6 +2777,16 @@ setInterval(()=>{if(red&&!red.host&&red.sale.length)for(const m of red.sale)mand
 // en el celular, el chat sube junto con el teclado
 if(window.visualViewport){const sube=()=>{const v=visualViewport;$('chat').style.bottom=Math.max(0,innerHeight-v.height-v.offsetTop)+'px';$('chat').style.maxHeight=v.height*.75+'px'};visualViewport.addEventListener('resize',sube);visualViewport.addEventListener('scroll',sube)}
 
+/* ---------- versión nueva ----------
+   El navegador puede guardar una copia vieja de la página: se compara con la publicada y, si cambió, se recarga.
+   Las partidas quedan guardadas. Dentro de una sala solo se avisa. */
+const VERSION=document.querySelector('meta[name=version]')?.content;let mirado=0;
+async function buscaNueva(){if(window.claude||!/^http/.test(location.protocol)||Date.now()-mirado<60000)return;mirado=Date.now();
+ try{const t=await (await fetch(location.pathname,{cache:'reload'})).text(),v=/<meta name="version" content="(\w+)">/.exec(t);if(!v||v[1]===VERSION)return;
+  if(!red&&sessionStorage.getItem('juegos-version')!==v[1]){sessionStorage.setItem('juegos-version',v[1]);location.replace(location.pathname+'?v='+v[1]+location.hash)}else $('nueva').hidden=false}catch(e){}}
+$('nueva').onclick=()=>location.replace(location.pathname+'?v='+Date.now()+location.hash);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)buscaNueva()});addEventListener('pageshow',e=>{if(e.persisted)buscaNueva()});setInterval(()=>{if(!document.hidden)buscaNueva()},300000);
+
 /* ---------- mensajes entre navegadores ----------
    Todo pasa por servidores públicos de mensajes (MQTT sobre WebSocket seguro), no por una conexión directa,
    porque muchas redes de celular la bloquean. Se usan varios a la vez: basta con que uno funcione en los dos lados.
@@ -2844,7 +2856,7 @@ const pintaSonido=()=>{$('sonido').setAttribute('aria-pressed',sonido);$('sonido
 $('sonido').onclick=()=>{sonido=!sonido;try{localStorage.setItem('juegos-sonido',sonido?'si':'no')}catch(e){}pintaSonido();if(sonido){despiertaAudio();setTimeout(()=>{if(sonido&&audio&&audio.state==='running')nota(784,0,.25)},60)}};
 /* ---------- arranque ---------- */
 if(window.claude)$('far').hidden=true; // la vista de Claude no permite conexiones entre navegadores
-function empieza(d){locales(d&&d.partidas?d:null);abre();ro.observe(stage);$('load').remove();requestAnimationFrame(bucle);if(!window.claude)retoma()}
+function empieza(d){locales(d&&d.partidas?d:null);abre();ro.observe(stage);$('load').remove();requestAnimationFrame(bucle);if(!window.claude)retoma();buscaNueva()}
 window.claude?.hot?.snapshot?.(copia);
 window.claude?.hot?.ready?window.claude.hot.ready(empieza):empieza(window.claude?.hot?.data);
 }
