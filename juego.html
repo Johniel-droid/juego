@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Juegos de mesa</title>
 <meta name="theme-color" content="#1c130d">
-<meta name="version" content="a20cc7a5aa94">
+<meta name="version" content="4b81ca9d2169">
 <meta name="claude:search" content="Juegos de mesa y de cartas en 3D: ajedrez, ajedrez 960, damas, reversi, el zorro y los perros, cuatro en línea, molino, gomoku, backgammon, dominó, parchís, serpientes y escaleras, ocho loco, brisca, escoba, robaíto, memoria, 3 y 2, póker, blackjack, ruleta y carrera de caballos con fichas de mentira, batalla naval, ping pong, y para grupos: el impostor, dibuja y adivina, ahorcado, bingo, trivia y verdad o reto. Propiedades y videojuegos: culebrita, tanques, carreras, hockey de mesa y penales. Cada juego abre con un tutorial corto. También: chess, checkers, board games, ludo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3949,7 +3949,7 @@ function ambienta(){ensucia();const a=AMB[AJ.amb]||AMB.sala,[r,g,b,k]=a.env;Es.b
  document.documentElement.style.setProperty('--bg',a.css);document.querySelector('meta[name=theme-color]')?.setAttribute('content',a.css)}
 function calidad(){const c=AJ.cal,m=c==='alta'?2.5:c==='baja'?1:2;R.setPixelRatio(Math.min(devicePixelRatio,m));const s=c!=='baja';if(LUZ.key.castShadow!==s){LUZ.key.castShadow=s;Es.traverse(o=>{if(o.material)for(const q of [].concat(o.material))q.needsUpdate=true})}if(stage.clientWidth)encuadra()}
 // si el equipo va lento en calidad automática, se baja la resolución antes que los cuadros por segundo
-let cuadros=0,lentos=0;function mideCuadro(ms){if(AJ.cal!=='auto'||document.hidden||RM||!ms||ms>400)return;cuadros++;if(ms>24)lentos++;if(cuadros<50)return;if(lentos>30){if(R.getPixelRatio()>.8){R.setPixelRatio(Math.max(.75,R.getPixelRatio()-.25));encuadra()}else if(LUZ.key.shadow.mapSize.x>1024){LUZ.key.shadow.mapSize.set(1024,1024);LUZ.key.shadow.map.dispose();LUZ.key.shadow.map=null;ensucia()}}cuadros=lentos=0}
+let cuadros=0,lentos=0;function mideCuadro(ms){if(AJ.cal!=='auto'||document.hidden||RM||!ms||ms>120||!document.hasFocus())return;cuadros++;if(ms>24)lentos++;if(cuadros<50)return;if(lentos>30){if(R.getPixelRatio()>.8){R.setPixelRatio(Math.max(.75,R.getPixelRatio()-.25));encuadra()}else if(LUZ.key.shadow.mapSize.x>1024){LUZ.key.shadow.mapSize.set(1024,1024);LUZ.key.shadow.map.dispose();LUZ.key.shadow.map=null;ensucia()}}cuadros=lentos=0}
 
 /* ---------- cámara libre ----------
    U guarda lo que la persona movió (acercar, inclinar, desplazar) y se respeta al cambiar de turno. */
